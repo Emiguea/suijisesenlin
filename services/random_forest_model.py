@@ -14,6 +14,8 @@ from sklearn.metrics import (
 import joblib
 from datetime import datetime
 
+from services.safe_io import SafeModelIO
+
 class PurchasePredictor:
     def __init__(self, model_path: Optional[str] = None):
         self.model = None
@@ -30,16 +32,15 @@ class PurchasePredictor:
         self._load_model()
     
     def _load_model(self):
-        if os.path.exists(self.model_path):
-            self.model = joblib.load(self.model_path)
-            if os.path.exists(self.scaler_path):
-                self.scaler = joblib.load(self.scaler_path)
+        self.model = SafeModelIO.safe_load(self.model_path)
+        if self.model is not None:
+            self.scaler = SafeModelIO.safe_load(self.scaler_path)
     
     def _save_model(self):
-        os.makedirs(os.path.dirname(self.model_path), exist_ok=True)
-        joblib.dump(self.model, self.model_path)
-        if self.scaler:
-            joblib.dump(self.scaler, self.scaler_path)
+        if self.model is not None:
+            SafeModelIO.safe_save(self.model, self.model_path)
+        if self.scaler is not None:
+            SafeModelIO.safe_save(self.scaler, self.scaler_path)
     
     def is_trained(self) -> bool:
         return self.model is not None
