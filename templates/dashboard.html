@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据概览 - 用户网购行为分析平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>用户网购行为分析平台</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-item">首页</a>
+                <a href="/dashboard" class="nav-item active">数据概览</a>
+                <a href="/analysis" class="nav-item">特征分析</a>
+                <a href="/prediction" class="nav-item">购买预测</a>
+                <a href="/segmentation" class="nav-item">用户分群</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <div class="page-header">
+                <h2>数据概览</h2>
+                <p>整体数据指标与行为趋势分析</p>
+            </div>
+
+            <div class="stats-grid-full">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">总记录数</span>
+                        <span class="stat-card-icon">📊</span>
+                    </div>
+                    <div class="stat-card-value" id="totalRecords">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">活跃用户</span>
+                        <span class="stat-card-icon">👤</span>
+                    </div>
+                    <div class="stat-card-value" id="activeUsers">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">转化率</span>
+                        <span class="stat-card-icon">📈</span>
+                    </div>
+                    <div class="stat-card-value" id="conversionRate">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <span class="stat-card-title">平均行为数</span>
+                        <span class="stat-card-icon">🔢</span>
+                    </div>
+                    <div class="stat-card-value" id="avgBehaviors">-</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>行为类型分布</h3>
+                    <div id="behaviorChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>时间趋势分析</h3>
+                    <div id="trendChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>用户活跃度分布</h3>
+                    <div id="activityChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>购买行为漏斗</h3>
+                    <div id="funnelChart" class="chart"></div>
+                </div>
+            </div>
+
+            <div class="data-table-section">
+                <h3>最近行为日志</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>用户ID</th>
+                                <th>行为类型</th>
+                                <th>商品ID</th>
+                                <th>类目ID</th>
+                                <th>时间</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTableBody">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">暂无数据</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 用户网购行为分析平台</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户分群 - 用户网购行为分析平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>用户网购行为分析平台</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-item">首页</a>
+                <a href="/dashboard" class="nav-item">数据概览</a>
+                <a href="/analysis" class="nav-item">特征分析</a>
+                <a href="/prediction" class="nav-item">购买预测</a>
+                <a href="/segmentation" class="nav-item active">用户分群</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <div class="page-header">
+                <h2>用户分群洞察</h2>
+                <p>基于行为特征进行用户聚类，识别不同用户群体的特征与价值</p>
+            </div>
+
+            <div class="action-section">
+                <div class="cluster-config">
+                    <label for="clusterCount">聚类数量:</label>
+                    <select id="clusterCount">
+                        <option value="3">3 类</option>
+                        <option value="4" selected>4 类</option>
+                        <option value="5">5 类</option>
+                        <option value="6">6 类</option>
+                    </select>
+                    <button class="btn btn-primary" id="analyzeSegmentsBtn">开始分析</button>
+                    <button class="btn btn-secondary" id="findOptimalBtn">推荐最佳聚类数</button>
+                </div>
+            </div>
+
+            <div class="optimal-section" id="optimalSection" style="display: none;">
+                <h3>最优聚类数分析</h3>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h4>肘部法则</h4>
+                        <div id="elbowChart" class="chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <h4>轮廓系数</h4>
+                        <div id="silhouetteChart" class="chart"></div>
+                    </div>
+                </div>
+                <div class="recommendation" id="recommendation">
+                    <strong>推荐聚类数: <span id="recommendedClusters">-</span></strong>
+                </div>
+            </div>
+
+            <div class="segment-overview" id="segmentOverview" style="display: none;">
+                <h3>分群概览</h3>
+                <div class="segment-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">总用户数</span>
+                        <span class="stat-value" id="totalSegmentUsers">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">聚类数量</span>
+                        <span class="stat-value" id="totalSegments">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">轮廓系数</span>
+                        <span class="stat-value" id="silhouetteScore">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>用户群体分布</h3>
+                    <div id="segmentDistributionChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>用户群体雷达图</h3>
+                    <div id="segmentRadarChart" class="chart"></div>
+                </div>
+                <div class="chart-container" style="grid-column: span 2;">
+                    <h3>群体特征对比</h3>
+                    <div id="segmentComparisonChart" class="chart"></div>
+                </div>
+            </div>
+
+            <div class="segments-detail" id="segmentsDetail" style="display: none;">
+                <h3>各群体详细分析</h3>
+                <div class="segments-grid" id="segmentsGrid">
+                </div>
+            </div>
+
+            <div class="segment-strategies" id="segmentStrategies" style="display: none;">
+                <h3>运营策略建议</h3>
+                <div class="strategies-grid" id="strategiesGrid">
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 用户网购行为分析平台</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/segmentation.js') }}"></script>
+</body>
+</html>
