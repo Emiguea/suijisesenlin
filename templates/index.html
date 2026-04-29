@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户网购行为分析平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>用户网购行为分析平台</h1>
+                <p>基于随机森林算法的智能分析系统</p>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-item active">首页</a>
+                <a href="/dashboard" class="nav-item">数据概览</a>
+                <a href="/analysis" class="nav-item">特征分析</a>
+                <a href="/prediction" class="nav-item">购买预测</a>
+                <a href="/segmentation" class="nav-item">用户分群</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="hero">
+                <div class="hero-content">
+                    <h2>智能分析用户网购行为</h2>
+                    <p>利用随机森林算法，深度解析用户浏览、加购、下单等行为特征，实现精准的用户画像构建与购买意愿预测。</p>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>交易数据导入</h3>
+                    <p>支持 CSV、Excel 格式数据导入，自动进行数据清洗与格式转换。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>特征重要性分析</h3>
+                    <p>基于随机森林算法，识别影响用户购买决策的关键行为特征。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>购买意愿预测</h3>
+                    <p>利用训练好的模型，预测用户未来的购买可能性，助力精准营销。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>用户分群洞察</h3>
+                    <p>基于行为特征进行用户聚类，识别高价值用户、活跃用户等不同群体。</p>
+                </div>
+            </section>
+
+            <section class="upload-section">
+                <h3>开始分析</h3>
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <p>拖拽文件到此处，或</p>
+                        <button class="btn btn-primary" id="uploadBtn">选择文件</button>
+                        <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                        <p class="upload-hint">支持 CSV、Excel 格式，最大 50MB</p>
+                    </div>
+                    <div class="upload-status" id="uploadStatus" style="display: none;">
+                        <div class="status-indicator" id="statusIndicator"></div>
+                        <span id="statusText">上传中...</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="quick-stats" id="quickStats" style="display: none;">
+                <h3>数据概览</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="statRecords">-</div>
+                        <div class="stat-label">总记录数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statUsers">-</div>
+                        <div class="stat-label">用户数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statProducts">-</div>
+                        <div class="stat-label">商品数</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="statCategories">-</div>
+                        <div class="stat-label">类目数</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 用户网购行为分析平台 - 基于随机森林算法</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

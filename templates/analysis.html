@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特征分析 - 用户网购行为分析平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>用户网购行为分析平台</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-item">首页</a>
+                <a href="/dashboard" class="nav-item">数据概览</a>
+                <a href="/analysis" class="nav-item active">特征分析</a>
+                <a href="/prediction" class="nav-item">购买预测</a>
+                <a href="/segmentation" class="nav-item">用户分群</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <div class="page-header">
+                <h2>特征重要性分析</h2>
+                <p>基于随机森林算法，识别影响用户购买决策的关键行为特征</p>
+            </div>
+
+            <div class="action-section">
+                <button class="btn btn-primary btn-lg" id="trainModelBtn">训练模型</button>
+                <div class="model-status" id="modelStatus" style="display: none;">
+                    <span class="status-text">模型状态: </span>
+                    <span class="status-badge" id="modelStatusBadge">未训练</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container" style="grid-column: span 2;">
+                    <h3>特征重要性排序</h3>
+                    <div id="featureImportanceChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>模型评估指标</h3>
+                    <div id="modelMetricsChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>混淆矩阵</h3>
+                    <div id="confusionMatrixChart" class="chart"></div>
+                </div>
+            </div>
+
+            <div class="metrics-section" id="metricsSection" style="display: none;">
+                <h3>模型性能指标</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">准确率 (Accuracy)</div>
+                        <div class="metric-value" id="metricAccuracy">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">精确率 (Precision)</div>
+                        <div class="metric-value" id="metricPrecision">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">召回率 (Recall)</div>
+                        <div class="metric-value" id="metricRecall">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">F1值 (F1 Score)</div>
+                        <div class="metric-value" id="metricF1">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">AUC值</div>
+                        <div class="metric-value" id="metricAUC">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">交叉验证分数</div>
+                        <div class="metric-value" id="metricCV">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feature-detail-section" id="featureDetailSection" style="display: none;">
+                <h3>特征详情</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>特征名称</th>
+                                <th>重要性</th>
+                                <th>说明</th>
+                            </tr>
+                        </thead>
+                        <tbody id="featureTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 用户网购行为分析平台</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+</body>
+</html>
