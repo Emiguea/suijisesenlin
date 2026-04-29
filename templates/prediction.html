@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购买预测 - 用户网购行为分析平台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>用户网购行为分析平台</h1>
+            </div>
+            <nav class="nav">
+                <a href="/" class="nav-item">首页</a>
+                <a href="/dashboard" class="nav-item">数据概览</a>
+                <a href="/analysis" class="nav-item">特征分析</a>
+                <a href="/prediction" class="nav-item active">购买预测</a>
+                <a href="/segmentation" class="nav-item">用户分群</a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <div class="page-header">
+                <h2>购买意愿预测</h2>
+                <p>基于用户行为特征，预测用户的购买可能性</p>
+            </div>
+
+            <div class="prediction-section">
+                <div class="prediction-form">
+                    <h3>输入用户行为特征</h3>
+                    <form id="predictionForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="total_views">浏览次数</label>
+                                <input type="number" id="total_views" name="total_views" min="0" value="10" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="total_cart">加购次数</label>
+                                <input type="number" id="total_cart" name="total_cart" min="0" value="3" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="total_favorites">收藏次数</label>
+                                <input type="number" id="total_favorites" name="total_favorites" min="0" value="2" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="unique_products_viewed">浏览商品数</label>
+                                <input type="number" id="unique_products_viewed" name="unique_products_viewed" min="0" value="5" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="unique_categories_viewed">浏览类目数</label>
+                                <input type="number" id="unique_categories_viewed" name="unique_categories_viewed" min="0" value="3" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="activity_span_hours">活跃时长(小时)</label>
+                                <input type="number" id="activity_span_hours" name="activity_span_hours" min="0" step="0.1" value="24.0" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg">预测购买意愿</button>
+                    </form>
+                </div>
+
+                <div class="prediction-result" id="predictionResult" style="display: none;">
+                    <h3>预测结果</h3>
+                    <div class="result-card">
+                        <div class="result-main">
+                            <div class="result-prediction" id="resultPrediction">
+                                <span class="prediction-label">购买预测:</span>
+                                <span class="prediction-value" id="predictionValue">-</span>
+                            </div>
+                            <div class="result-probability">
+                                <div class="probability-bar-container">
+                                    <div class="probability-bar" id="probabilityBar"></div>
+                                </div>
+                                <span class="probability-text">购买概率: <strong id="probabilityValue">-</strong></span>
+                            </div>
+                        </div>
+                        <div class="result-details">
+                            <div class="detail-item">
+                                <span class="detail-label">置信度</span>
+                                <span class="detail-value" id="confidenceValue">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>预测概率分布</h3>
+                    <div id="probabilityChart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>特征贡献度</h3>
+                    <div id="contributionChart" class="chart"></div>
+                </div>
+            </div>
+
+            <div class="batch-prediction-section" id="batchPredictionSection" style="display: none;">
+                <h3>批量预测</h3>
+                <div class="upload-container">
+                    <div class="upload-area" id="batchUploadArea">
+                        <p>拖拽文件到此处进行批量预测，或</p>
+                        <button class="btn btn-secondary" id="batchUploadBtn">选择文件</button>
+                        <input type="file" id="batchFileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                        <p class="upload-hint">需包含用户特征列</p>
+                    </div>
+                </div>
+                <div id="batchResultContainer" style="display: none;">
+                    <h4>批量预测结果</h4>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead id="batchResultHead">
+                            </thead>
+                            <tbody id="batchResultBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 用户网购行为分析平台</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+</body>
+</html>
