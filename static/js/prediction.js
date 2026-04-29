@@ -87,21 +87,22 @@ function handlePrediction(e) {
     axios.post(`${API_BASE}/model/predict`, { features })
         .then(response => {
             if (response.data.success) {
-                displayPredictionResult(response.data.prediction, features);
+                displayPredictionResult(response.data.prediction, features, false);
             }
         })
         .catch(error => {
             console.error('Prediction failed:', error);
             const errorMsg = error.response?.data?.error || '预测失败，请先训练模型';
-            alert(errorMsg);
             
             if (errorMsg.includes('模型')) {
                 displayDemoPrediction(features);
+            } else {
+                alert(errorMsg);
             }
         });
 }
 
-function displayPredictionResult(prediction, features) {
+function displayPredictionResult(prediction, features, isDemo) {
     const resultSection = document.getElementById('predictionResult');
     const predictionValue = document.getElementById('predictionValue');
     const probabilityValue = document.getElementById('probabilityValue');
@@ -109,6 +110,12 @@ function displayPredictionResult(prediction, features) {
     const confidenceValue = document.getElementById('confidenceValue');
 
     if (!resultSection) return;
+
+    if (isDemo) {
+        showDemoWarningBanner(resultSection, '购买意愿预测');
+    } else {
+        removeDemoWarningBanner(resultSection);
+    }
 
     resultSection.style.display = 'block';
 
@@ -150,8 +157,7 @@ function displayDemoPrediction(features) {
         confidence: 0.85
     };
 
-    alert('演示模式：使用模拟数据进行预测');
-    displayPredictionResult(demoPrediction, features);
+    displayPredictionResult(demoPrediction, features, true);
 }
 
 function renderProbabilityChart(prediction) {
@@ -326,4 +332,49 @@ function handleBatchUpload(file) {
     }
 
     alert('批量预测功能需要已训练的模型。请先在"特征分析"页面训练模型。');
+}
+
+function showDemoWarningBanner(container, featureName) {
+    if (!container) return;
+
+    removeDemoWarningBanner(container);
+
+    const banner = document.createElement('div');
+    banner.className = 'demo-warning-banner';
+    banner.dataset.type = 'demo-banner';
+    banner.innerHTML = `
+        <div class="demo-warning-content">
+            <span class="demo-warning-icon">⚠️</span>
+            <span class="demo-warning-text">
+                <strong>演示模式</strong> - 当前展示的是基于硬编码规则的模拟预测结果，并非基于您上传数据训练的真实模型。
+                ${featureName ? `（${featureName}）` : ''}
+            </span>
+            <span class="demo-warning-hint">
+                请先上传用户行为数据文件，然后在"特征分析"页面训练模型后再进行预测。
+            </span>
+        </div>
+    `;
+
+    container.insertBefore(banner, container.firstChild);
+
+    const charts = container.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '0.85';
+        chart.style.filter = 'sepia(10%)';
+    });
+}
+
+function removeDemoWarningBanner(container) {
+    if (!container) return;
+
+    const existingBanner = container.querySelector('[data-type="demo-banner"]');
+    if (existingBanner) {
+        existingBanner.remove();
+    }
+
+    const charts = container.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '1';
+        chart.style.filter = 'none';
+    });
 }

@@ -39,6 +39,7 @@ function loadDashboardData() {
     axios.get(`${API_BASE}/data/stats`)
         .then(response => {
             if (response.data.success) {
+                removeDemoWarningBanner();
                 updateStats(response.data.data);
                 renderCharts(response.data.data);
             }
@@ -332,6 +333,8 @@ function renderLogsTable(logs) {
 }
 
 function showSampleData() {
+    showDemoWarningBanner();
+
     const sampleBehavior = {
         '浏览': 1250,
         '加购': 380,
@@ -366,4 +369,53 @@ function formatNumber(num) {
         return num.toLocaleString('zh-CN');
     }
     return num;
+}
+
+function showDemoWarningBanner() {
+    const main = document.querySelector('.main');
+    if (!main) return;
+
+    removeDemoWarningBanner();
+
+    const banner = document.createElement('div');
+    banner.className = 'demo-warning-banner';
+    banner.dataset.type = 'demo-banner';
+    banner.style.marginBottom = '1.5rem';
+    banner.innerHTML = `
+        <div class="demo-warning-content">
+            <span class="demo-warning-icon">⚠️</span>
+            <span class="demo-warning-text">
+                <strong>演示模式</strong> - 当前展示的是硬编码的示例数据，并非基于您上传的真实用户行为数据。
+            </span>
+            <span class="demo-warning-hint">
+                请在首页上传用户行为数据文件（CSV 或 Excel 格式），系统将自动进行真实数据分析。
+            </span>
+        </div>
+    `;
+
+    const pageHeader = document.querySelector('.page-header');
+    if (pageHeader && pageHeader.nextSibling) {
+        main.insertBefore(banner, pageHeader.nextSibling);
+    } else {
+        main.insertBefore(banner, main.firstChild);
+    }
+
+    const charts = document.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '0.85';
+        chart.style.filter = 'sepia(10%)';
+    });
+}
+
+function removeDemoWarningBanner() {
+    const existingBanner = document.querySelector('[data-type="demo-banner"]');
+    if (existingBanner) {
+        existingBanner.remove();
+    }
+
+    const charts = document.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '1';
+        chart.style.filter = 'none';
+    });
 }

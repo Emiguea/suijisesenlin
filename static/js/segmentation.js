@@ -81,6 +81,8 @@ function displayDemoOptimalAnalysis() {
 
     optimalSection.style.display = 'block';
 
+    showDemoWarningBanner(optimalSection, '最优聚类数分析');
+
     const clusterRange = [2, 3, 4, 5, 6, 7, 8, 9, 10];
     const inertias = [800, 500, 350, 250, 180, 140, 110, 90, 75];
     const silhouetteScores = [0.45, 0.58, 0.72, 0.65, 0.55, 0.50, 0.45, 0.42, 0.40];
@@ -191,7 +193,7 @@ function analyzeSegments() {
     axios.post(`${API_BASE}/segmentation/analyze`, { n_clusters: clusterCount })
         .then(response => {
             if (response.data.success) {
-                displaySegmentationResults(response.data.segments);
+                displaySegmentationResults(response.data.segments, false);
             }
         })
         .catch(error => {
@@ -209,11 +211,13 @@ function displayOptimalAnalysis(segments) {
     if (!optimalSection) return;
 
     optimalSection.style.display = 'block';
+
+    removeDemoWarningBanner(optimalSection);
 }
 
 function displayDemoSegmentation(clusterCount) {
     const demoSegments = generateDemoSegments(clusterCount);
-    displaySegmentationResults(demoSegments);
+    displaySegmentationResults(demoSegments, true);
 }
 
 function generateDemoSegments(clusterCount) {
@@ -271,10 +275,16 @@ function generateDemoFeatureImportance(clusterCount, segmentNames) {
     return featureImportance;
 }
 
-function displaySegmentationResults(segments) {
+function displaySegmentationResults(segments, isDemo) {
     const overview = document.getElementById('segmentOverview');
     const detail = document.getElementById('segmentsDetail');
     const strategies = document.getElementById('segmentStrategies');
+
+    if (isDemo) {
+        showDemoWarningBanner(overview, '用户分群分析');
+    } else {
+        removeDemoWarningBanner(overview);
+    }
 
     if (overview) {
         overview.style.display = 'block';
@@ -555,4 +565,49 @@ function getFeatureDisplayName(feature) {
         'activity_span_hours': '活跃时长'
     };
     return nameMap[feature] || feature;
+}
+
+function showDemoWarningBanner(container, featureName) {
+    if (!container) return;
+
+    removeDemoWarningBanner(container);
+
+    const banner = document.createElement('div');
+    banner.className = 'demo-warning-banner';
+    banner.dataset.type = 'demo-banner';
+    banner.innerHTML = `
+        <div class="demo-warning-content">
+            <span class="demo-warning-icon">⚠️</span>
+            <span class="demo-warning-text">
+                <strong>演示模式</strong> - 当前展示的是硬编码的示例数据，并非基于您上传的真实数据。
+                ${featureName ? `（${featureName}）` : ''}
+            </span>
+            <span class="demo-warning-hint">
+                请先上传用户行为数据文件，然后再进行分析。
+            </span>
+        </div>
+    `;
+
+    container.insertBefore(banner, container.firstChild);
+
+    const charts = container.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '0.85';
+        chart.style.filter = 'sepia(10%)';
+    });
+}
+
+function removeDemoWarningBanner(container) {
+    if (!container) return;
+
+    const existingBanner = container.querySelector('[data-type="demo-banner"]');
+    if (existingBanner) {
+        existingBanner.remove();
+    }
+
+    const charts = container.querySelectorAll('.chart');
+    charts.forEach(chart => {
+        chart.style.opacity = '1';
+        chart.style.filter = 'none';
+    });
 }
