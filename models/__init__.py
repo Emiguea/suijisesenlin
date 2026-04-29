@@ -1,3 +1,9 @@
-from models.database import BehaviorLog, UserProfile, ModelTraining
+from models.database import (
+    BehaviorLog, UserProfile, ModelTraining,
+    AbandonedCart, RecoveryStrategy, RecoveryFeedback, TrainingSample
+)
 
-__all__ = ['BehaviorLog', 'UserProfile', 'ModelTraining']
+__all__ = [
+    'BehaviorLog', 'UserProfile', 'ModelTraining',
+    'AbandonedCart', 'RecoveryStrategy', 'RecoveryFeedback', 'TrainingSample'
+]
